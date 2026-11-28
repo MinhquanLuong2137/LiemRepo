@@ -5,18 +5,16 @@ const CONFIG_KEY = 'liemrepo_ai_config_v1';
 const LANGUAGE_KEY = 'liemrepo_lang';
 const MODELS = {
   gemini: [
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-2.0-flash',
-    'gemini-2.0-flash-lite',
-    'gemma-3-27b-it'
+    'gemini-3.6-flash',
+    'gemini-3.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemma-4-31b-it'
   ],
   groq: [
-    'llama-3.3-70b-versatile',
-    'meta-llama/llama-4-scout-17b-16e-instruct',
-    'qwen-qwq-32b',
-    'llama-3.1-8b-instant',
-    'gemma2-9b-it'
+    'qwen/qwen3.8-27b',
+    'openai/gpt-oss-120b',
+    'openai/gpt-oss-20b'
   ]
 };
 const TEXT = {
@@ -70,7 +68,8 @@ const TEXT = {
     githubNotFound: 'Không tìm thấy repository công khai hoặc README.',
     githubFailure: 'GitHub API gặp lỗi ({status}). Vui lòng thử lại sau.',
     authError: '{provider} từ chối API key. Hãy kiểm tra key và quyền truy cập.',
-    quotaSwitch: 'Hết hạn mức hoặc mô hình đang bận trên {model}; đang thử {nextModel}...',
+    quotaSwitch: 'Mô hình {model} không xử lý được yêu cầu (hạn mức, tham số hoặc khả dụng); đang thử {nextModel}...',
+    modelResponseInvalid: 'Phản hồi JSON từ {model} không hợp lệ; đang thử {nextModel}...',
     quotaExhausted: 'Đã thử hết các mô hình miễn phí của {provider}. Vui lòng thử lại sau.',
     aiFailure: '{provider} API gặp lỗi ({status}). Vui lòng kiểm tra cấu hình và thử lại.',
     unexpectedError: 'Không thể thêm repository: {detail}',
@@ -143,7 +142,8 @@ const TEXT = {
     githubNotFound: 'Public repository or README not found.',
     githubFailure: 'GitHub API error ({status}). Please try again later.',
     authError: '{provider} rejected the API key. Check the key and its access permissions.',
-    quotaSwitch: 'Quota exceeded or model unavailable on {model}; switching to {nextModel}...',
+    quotaSwitch: 'Model {model} could not handle the request (quota, parameters, or availability); switching to {nextModel}...',
+    modelResponseInvalid: 'The JSON response from {model} was invalid; trying {nextModel}...',
     quotaExhausted: 'All free-tier {provider} models have been tried. Please try again later.',
     aiFailure: '{provider} API error ({status}). Check your configuration and try again.',
     unexpectedError: 'Could not add repository: {detail}',
@@ -751,25 +751,35 @@ ${info.readme || '(no README)'}`;
     const model = providerModels[index];
     try {
       const rawText = await requestAIModel(model, prompt);
+      let parsed;
       try {
-        const parsed = parseAIJSON(rawText);
-        const summary = safeString(parsed.summary, 3000).trim();
-        const topic = safeString(info.userTopic || parsed.topic, 60).trim();
-        const tags = normalizeTags(parsed.tags);
-        const highlights = Array.isArray(parsed.highlights)
-          ? parsed.highlights.slice(0, 3).map(value => safeString(value, 500).trim()).filter(Boolean)
-          : [];
-        if (!summary || !topic || tags.length < 3 || highlights.length < 2) throw new Error('Invalid AI response shape.');
-        return { topic, tags, summary, highlights, modelUsed: model, usedFallback: false };
-      } catch {
-        return { ...fallbackDescription(info, locale), modelUsed: model, usedFallback: true };
+        parsed = extractJsonResponse(rawText);
+      } catch (error) {
+        error.retryable = true;
+        error.invalidResponse = true;
+        throw error;
       }
+      const summary = safeString(parsed.summary, 3000).trim();
+      const topic = safeString(info.userTopic || parsed.topic, 60).trim();
+      const tags = normalizeTags(parsed.tags);
+      const highlights = parsed.highlights
+        .slice(0, 3).map(value => safeString(value, 500).trim()).filter(Boolean);
+      if (!parsed.topic || !summary || !topic || tags.length < 3 || highlights.length < 2) {
+        const error = new Error('AI response is missing required repository fields.');
+        error.retryable = true;
+        error.invalidResponse = true;
+        throw error;
+      }
+      return { topic, tags, summary, highlights, modelUsed: model, usedFallback: false };
     } catch (error) {
       if (error.authError) throw makeError('authError', { provider: providerName(apiConfig.provider) });
       if (!error.retryable) throw error;
       const nextModel = providerModels[index + 1];
-      if (!nextModel) throw makeError('quotaExhausted', { provider: providerName(apiConfig.provider) });
-      showStatus('quotaSwitch', { model, nextModel });
+      if (!nextModel) {
+        if (error.invalidResponse) return { ...fallbackDescription(info, locale), modelUsed: model, usedFallback: true };
+        throw makeError('quotaExhausted', { provider: providerName(apiConfig.provider) });
+      }
+      showStatus(error.invalidResponse ? 'modelResponseInvalid' : 'quotaSwitch', { model, nextModel });
     }
   }
   throw makeError('quotaExhausted', { provider: providerName(apiConfig.provider) });
@@ -780,26 +790,41 @@ async function requestAIModel(model, prompt) {
   if (apiConfig.provider === 'gemini') {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiConfig.apiKey)}`;
     const generationConfig = { temperature: 0.3 };
-    if (model !== 'gemma-3-27b-it') generationConfig.responseMimeType = 'application/json';
+    if (!model.startsWith('gemma-')) generationConfig.responseMimeType = 'application/json';
     response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig })
     });
   } else {
-    response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiConfig.apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.3,
-        response_format: { type: 'json_object' }
-      })
+    const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+    const headers = {
+      Authorization: `Bearer ${apiConfig.apiKey}`,
+      'Content-Type': 'application/json'
+    };
+    const makePayload = includeResponseFormat => ({
+      model,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.3,
+      max_tokens: 2048,
+      ...(includeResponseFormat ? { response_format: { type: 'json_object' } } : {})
     });
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(makePayload(true))
+    });
+    let responseText = await response.text();
+    if (response.status === 400 && /response[_\s-]*format|json_validate_failed/i.test(responseText)) {
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(makePayload(false))
+      });
+      responseText = await response.text();
+    }
+    if (!response.ok) throw classifyAIError(response.status, responseText);
+    return extractGroqContent(responseText);
   }
 
   const responseText = await response.text();
@@ -810,6 +835,7 @@ async function requestAIModel(model, prompt) {
   } catch {
     return responseText;
   }
+  if (!data || typeof data !== 'object') return responseText;
   if (data.error) {
     const message = typeof data.error === 'string' ? data.error : data.error.message || '';
     throw classifyAIError(Number(data.error.code) || 0, message);
@@ -820,13 +846,28 @@ async function requestAIModel(model, prompt) {
   return data.choices?.[0]?.message?.content || '';
 }
 
+function extractGroqContent(responseText) {
+  let data;
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    return responseText;
+  }
+  if (!data || typeof data !== 'object') return responseText;
+  if (data.error) {
+    const message = typeof data.error === 'string' ? data.error : data.error.message || '';
+    throw classifyAIError(Number(data.error.code) || 0, message);
+  }
+  return data.choices?.[0]?.message?.content || '';
+}
+
 function classifyAIError(status, body) {
   if (status === 401 || status === 403) {
     const error = makeError('authError', { provider: providerName(apiConfig.provider) });
     error.authError = true;
     return error;
   }
-  if ([404, 429, 503].includes(status) || /RESOURCE_EXHAUSTED|quota|rate[_\s-]*limit/i.test(body)) {
+  if ([400, 404, 429, 503].includes(status) || /RESOURCE_EXHAUSTED|quota|rate[_\s-]*limit|json_validate_failed|response[_\s-]*format/i.test(body)) {
     const error = makeError('quotaSwitch');
     error.retryable = true;
     return error;
@@ -837,29 +878,24 @@ function classifyAIError(status, body) {
   });
 }
 
-function parseAIJSON(rawText) {
-  const text = rawText.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+function extractJsonResponse(rawText) {
+  const text = String(rawText ?? '')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/```(?:json)?/gi, '')
+    .trim();
   const start = text.indexOf('{');
-  if (start < 0) throw new Error('AI response does not contain a JSON object.');
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-  for (let index = start; index < text.length; index += 1) {
-    const character = text[index];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (character === '\\') escaped = true;
-      else if (character === '"') inString = false;
-      continue;
-    }
-    if (character === '"') inString = true;
-    else if (character === '{') depth += 1;
-    else if (character === '}') {
-      depth -= 1;
-      if (depth === 0) return JSON.parse(text.slice(start, index + 1));
-    }
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error('AI response does not contain a JSON object.');
+  const parsed = JSON.parse(text.slice(start, end + 1));
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('AI response must be a JSON object.');
   }
-  throw new Error('AI response contains malformed JSON.');
+  return {
+    topic: safeString(parsed.topic, 60).trim(),
+    tags: Array.isArray(parsed.tags) ? parsed.tags : [],
+    summary: safeString(parsed.summary, 3000).trim(),
+    highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+  };
 }
 
 function fallbackDescription(info, locale) {
