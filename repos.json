@@ -1,5 +1,27 @@
 [
   {
+    "id": "ba126ddf-3a37-4cdd-a481-bb1d5658d504",
+    "fullName": "OpenSelena/libreget",
+    "url": "https://github.com/OpenSelena/libreget",
+    "stars": 7500,
+    "language": "Rust",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Công cụ quản lý tải xuống và hộp công cụ đa phương tiện ngoại tuyến mã nguồn mở. Hỗ trợ tải nội dung từ YouTube, mạng xã hội và hơn 1.800 trang web khác.",
+    "tags": [
+      "rust",
+      "tauri",
+      "download-manager",
+      "gui",
+      "media-toolbox"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Xây dựng bằng Rust, Tauri 2.0 và Svelte",
+      "Hỗ trợ đa nền tảng Linux, macOS và Windows"
+    ],
+    "addedAt": "2026-11-28T17:47:47.759Z"
+  },
+  {
     "id": "135f51de-0a70-4c7a-9007-89f2e1c2d67d",
     "fullName": "tonhowtf/omniget",
     "url": "https://github.com/tonhowtf/omniget",
