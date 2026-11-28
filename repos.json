@@ -1,5 +1,26 @@
 [
   {
+    "id": "135f51de-0a70-4c7a-9007-89f2e1c2d67d",
+    "fullName": "tonhowtf/omniget",
+    "url": "https://github.com/tonhowtf/omniget",
+    "stars": 14757,
+    "language": "Rust",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Server MCP cục bộ cho phép các trợ lý AI như Claude Code và Cursor truy cập tài khoản đăng nhập, trình duyệt và tệp tin trên máy tính của người dùng. Đồng thời hỗ trợ tải xuống video, nhạc và khóa học trực tuyến một cách riêng tư.",
+    "tags": [
+      "Rust",
+      "MCP",
+      "AI-Agents",
+      "Downloader"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Tích hợp đa nền tảng với các CLI AI phổ biến",
+      "Xử lý dữ liệu hoàn toàn cục bộ, bảo mật cao"
+    ],
+    "addedAt": "2026-11-28T17:45:06.685Z"
+  },
+  {
     "id": "8ba6f731-996a-4cc6-8483-8cf1c74d3886",
     "fullName": "GoogleChrome/modern-web-guidance",
     "url": "https://github.com/GoogleChrome/modern-web-guidance",
