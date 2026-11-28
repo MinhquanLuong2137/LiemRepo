@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fabff312-5799-4fd9-9de5-28ceff8dbeec",
+    "fullName": "tt-a1i/archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "stars": 101183,
+    "language": "JavaScript",
+    "topic": "Trực quan hóa kiến trúc",
+    "summary": "Archify là công cụ mã nguồn mở giúp chuyển đổi ý tưởng, kế hoạch hoặc mã nguồn thành các sơ đồ tương tác và trang giải thích trực quan. Nó hoạt động như một kỹ năng (skill) cho các tác nhân AI như Claude Code, Codex và Cursor, hỗ trợ tạo 10 loại sơ đồ khác nhau cùng các bản phân tích kiến trúc chi tiết.",
+    "tags": [
+      "diagram",
+      "ai-agent",
+      "visualization",
+      "javascript",
+      "developer-tools"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Tạo sơ đồ tương tác và video trình bày từ mô tả văn bản hoặc mã nguồn",
+      "Tích hợp liền mạch với các tác nhân AI phổ biến như Claude Code và Cursor"
+    ],
+    "addedAt": "2026-11-28T17:18:53.335Z"
+  },
+  {
+    "id": "61a69771-0b2c-40b3-b9c2-13dfde3c2d66",
+    "fullName": "microsoft/markitdown",
+    "url": "https://github.com/microsoft/markitdown",
+    "stars": 198839,
+    "language": "Python",
+    "topic": "Chuyển đổi tài liệu",
+    "summary": "MarkItDown là công cụ Python nhẹ của Microsoft dùng để chuyển đổi các định dạng tệp văn phòng và đa phương tiện phổ biến (PDF, Word, Excel, PowerPoint, ảnh, âm thanh) sang Markdown. Công cụ này được thiết kế đặc biệt để chuẩn hóa dữ liệu đầu vào cho các pipeline phân tích văn bản và mô hình ngôn ngữ lớn (LLM), giúp tối ưu hóa việc xử lý ngữ nghĩa và cấu trúc tài liệu.",
+    "tags": [
+      "python",
+      "markdown",
+      "llm",
+      "microsoft",
+      "file-conversion"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Hỗ trợ chuyển đổi đa dạng định dạng bao gồm PDF, Office, HTML, âm thanh và video YouTube",
+      "Tích hợp hệ thống plugin cho phép mở rộng chức năng như OCR bằng LLM Vision",
+      "Được tối ưu hóa để xuất ra Markdown thân thiện với LLM, giữ nguyên cấu trúc tài liệu quan trọng"
+    ],
+    "addedAt": "2026-11-28T17:13:30.071Z"
+  }
+]
