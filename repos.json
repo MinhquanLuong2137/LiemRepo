@@ -1,5 +1,27 @@
 [
   {
+    "id": "db481a44-987f-4566-9c9d-c2721bd32985",
+    "fullName": "datawhalechina/easy-vibe",
+    "url": "https://github.com/datawhalechina/easy-vibe",
+    "stars": 20528,
+    "language": "JavaScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Khóa học 'Vibe Coding 101' dành cho người mới bắt đầu xây dựng sản phẩm AI. Hướng dẫn cách sử dụng các công cụ LLM và mã hóa trực quan để phát triển ứng dụng nhanh chóng.",
+    "tags": [
+      "AI",
+      "Vibe Coding",
+      "Next.js",
+      "Tutorial",
+      "LLM"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Khóa học nhập môn về Vibe Coding cho nhà xây dựng sản phẩm AI",
+      "Tích hợp các mô hình ngôn ngữ lớn như GPT, DeepSeek và Gemini"
+    ],
+    "addedAt": "2026-11-28T18:13:42.138Z"
+  },
+  {
     "id": "d6557919-b7ae-445c-9f60-b41952ae9dcb",
     "fullName": "shareAI-lab/learn-claude-code",
     "url": "https://github.com/shareAI-lab/learn-claude-code",
