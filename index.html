@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="LiemRepo — lưu trữ, phân loại và khám phá GitHub repository với AI.">
+  <title>LiemRepo — GitHub Repository Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="LiemRepo trang chủ" data-i18n-aria-label="brandHome">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-copy">
+          <span class="brand-name">LiemRepo</span>
+          <span class="brand-caption" data-i18n="brandCaption">Thư viện GitHub của bạn</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria-label="language">
+          <button class="language-option is-active" type="button" data-language="vi" aria-pressed="true">🇻🇳 VI</button>
+          <button class="language-option" type="button" data-language="en" aria-pressed="false">🇬🇧 EN</button>
+        </div>
+        <button class="button button-outline api-status" id="apiStatusBtn" type="button" aria-haspopup="dialog">
+          <span class="status-dot" id="apiDot" aria-hidden="true"></span>
+          <span id="apiStatusText">Cấu hình AI</span>
+        </button>
+        <button class="button button-outline" id="exportBtn" type="button" data-i18n="export">Xuất JSON</button>
+        <label class="button button-outline file-button" for="importFile" data-i18n="import">Nhập JSON</label>
+        <input id="importFile" class="visually-hidden" type="file" accept=".json,application/json">
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="introEyebrow">BỘ SƯU TẬP MÃ NGUỒN</p>
+      <h1><span data-i18n="introTitle">Những dự án đáng để</span> <em data-i18n="introAccent">khám phá.</em></h1>
+      <p class="intro-copy" data-i18n="introCopy">Lưu lại, sắp xếp và tìm thấy những repository truyền cảm hứng cho bạn.</p>
+    </section>
+
+    <section class="add-panel" aria-labelledby="addHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="addEyebrow">BẮT ĐẦU SƯU TẦM</p>
+          <h2 id="addHeading" data-i18n="addHeading">Thêm repository</h2>
+        </div>
+        <span class="ai-note" data-i18n="aiNote">Được tóm tắt bằng AI</span>
+      </div>
+      <form id="addForm" class="add-form">
+        <div class="field repo-field">
+          <label for="repoUrlInput" data-i18n="githubUrl">Đường dẫn GitHub</label>
+          <input id="repoUrlInput" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/owner/repository" autocomplete="url" required>
+        </div>
+        <div class="field topic-field">
+          <label for="repoTopicInput"><span data-i18n="topic">Chủ đề</span> <span data-i18n="optional">(không bắt buộc)</span></label>
+          <input id="repoTopicInput" name="topic" type="text" list="topicSuggestions" maxlength="60" placeholder="Ví dụ: AI, Công cụ CLI" data-i18n-placeholder="topicPlaceholder">
+          <datalist id="topicSuggestions"></datalist>
+        </div>
+        <button class="button button-primary add-button" id="addBtn" type="submit">
+          <span class="button-label" data-i18n="analyzeSave">Phân tích &amp; lưu</span>
+          <span class="button-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="library" aria-label="Thư viện repository" data-i18n-aria-label="library">
+      <div class="library-toolbar">
+        <div class="topic-tabs" id="topicTabs" role="group" aria-label="Lọc theo chủ đề" data-i18n-aria-label="filterByTopic"></div>
+        <label class="search-field">
+          <span class="visually-hidden" data-i18n="searchLabel">Tìm kiếm repository</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <circle cx="8.75" cy="8.75" r="5.75"></circle>
+            <path d="m13 13 4 4"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Tìm repository..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+        </label>
+      </div>
+      <div class="results-heading">
+        <h2 data-i18n="savedRepos">Repository đã lưu</h2>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+      <div class="repo-grid" id="repoGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-mark" aria-hidden="true">✳</span>
+        <h3 id="emptyTitle" data-i18n="emptyTitle">Chưa có repository nào</h3>
+        <p id="emptyCopy" data-i18n="emptyCopy">Thêm repository đầu tiên của bạn bằng đường dẫn GitHub ở phía trên.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>LiemRepo</span>
+    <span data-i18n="footerNote">Được lưu trữ ngay trên trình duyệt của bạn.</span>
+  </footer>
+
+  <dialog class="config-dialog" id="apiModal" aria-labelledby="configTitle">
+    <form class="config-card" id="configForm">
+      <div class="config-heading">
+        <div>
+          <p class="eyebrow" data-i18n="configEyebrow">TÍCH HỢP MÔ HÌNH</p>
+          <h2 id="configTitle" data-i18n="configTitle">Cấu hình AI</h2>
+        </div>
+        <button class="icon-button" id="closeModalBtn" type="button" aria-label="Đóng" data-i18n-aria-label="close">×</button>
+      </div>
+      <div class="field">
+        <label for="providerSelect" data-i18n="provider">Nhà cung cấp</label>
+        <select id="providerSelect" name="provider">
+          <option value="gemini" data-i18n="geminiProvider">Google Gemini</option>
+          <option value="groq" data-i18n="groqProvider">Groq Cloud</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="apiKeyInput" data-i18n="apiKey">API key</label>
+        <input id="apiKeyInput" name="apiKey" type="password" placeholder="Nhập API key của bạn" data-i18n-placeholder="apiKeyPlaceholder" autocomplete="new-password">
+      </div>
+      <p class="privacy-note" data-i18n="privacyNote">API key được lưu trong localStorage trên thiết bị này và chỉ gửi đến dịch vụ AI bạn chọn.</p>
+      <div class="config-actions">
+        <button class="button button-outline" id="cancelModalBtn" type="button" data-i18n="cancel">Hủy</button>
+        <button class="button button-primary" type="submit" data-i18n="saveConfig">Lưu cấu hình</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
