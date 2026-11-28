@@ -1,5 +1,28 @@
 [
   {
+    "id": "8ba6f731-996a-4cc6-8483-8cf1c74d3886",
+    "fullName": "GoogleChrome/modern-web-guidance",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "stars": 27293,
+    "language": "",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Modern Web Guidance là bộ kỹ năng giúp các tác vụ lập trình AI cập nhật kiến thức về các API và thực hành tốt nhất của nền tảng web hiện đại. Công cụ này hướng dẫn agent tránh các mẫu mã cũ kỹ, tối ưu hiệu suất và khả năng truy cập thông qua dữ liệu tương thích trình duyệt chính xác.",
+    "tags": [
+      "web-development",
+      "ai-agent",
+      "best-practices",
+      "cli",
+      "modern-web"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Cung cấp 269 hướng dẫn chi tiết về các tính năng web hiện đại như CSS Layout, Performance và Accessibility.",
+      "Tích hợp trực tiếp vào context window của coding agent để giảm thiểu lỗi do dữ liệu huấn luyện cũ.",
+      "Được phát triển và quản lý bởi các đội ngũ kỹ thuật của Chrome, Edge, Firefox và MDN."
+    ],
+    "addedAt": "2026-11-28T17:35:46.716Z"
+  },
+  {
     "id": "fad7262e-0bf2-436c-a8a0-8f89b3f6f51b",
     "fullName": "microsoft/skill-recorder",
     "url": "https://github.com/microsoft/skill-recorder",
