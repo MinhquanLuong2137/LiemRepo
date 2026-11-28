@@ -281,15 +281,15 @@ async function initApp() {
       if (legacyRepos !== null) {
         repos = normalizeRepos(JSON.parse(legacyRepos));
         persistRepos();
-      } else {
-        await loadPublicRepos();
       }
     }
   } catch (error) {
     showStatus('readStorageError', { detail: error.message }, 'error');
     repos = [];
   }
+
   renderAll();
+  await loadPublicRepos();
 }
 
 function loadLanguage() {
@@ -423,7 +423,7 @@ function loadApiConfig() {
 
 async function loadPublicRepos() {
   try {
-    const response = await fetch('./repos.json');
+    const response = await fetch(`./repos.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!response.ok) return;
     const data = await response.json();
     if (!Array.isArray(data)) {
@@ -432,6 +432,7 @@ async function loadPublicRepos() {
     }
     repos = normalizeRepos(data);
     persistRepos();
+    renderAll();
   } catch {
     // repos.json is optional before first sync.
   }
