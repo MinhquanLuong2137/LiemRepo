@@ -1,5 +1,26 @@
 [
   {
+    "id": "ab342324-bd85-4f96-9739-6599b58663e8",
+    "fullName": "liquidslr/leetcode-company-wise-problems",
+    "url": "https://github.com/liquidslr/leetcode-company-wise-problems",
+    "stars": 35873,
+    "language": "",
+    "topic": "Chuẩn bị phỏng vấn",
+    "summary": "Bộ sưu tập các câu hỏi LeetCode được phân loại theo từng công ty như Amazon, Google, Meta và Uber. Dữ liệu được lưu trữ dưới dạng file CSV để hỗ trợ ứng viên ôn tập cho các kỳ phỏng vấn kỹ thuật.",
+    "tags": [
+      "leetcode",
+      "interview",
+      "coding",
+      "career"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Phân loại câu hỏi theo công ty cụ thể",
+      "Dữ liệu cập nhật thường xuyên"
+    ],
+    "addedAt": "2026-11-28T17:49:16.758Z"
+  },
+  {
     "id": "ba126ddf-3a37-4cdd-a481-bb1d5658d504",
     "fullName": "OpenSelena/libreget",
     "url": "https://github.com/OpenSelena/libreget",
