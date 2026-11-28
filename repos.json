@@ -1,5 +1,160 @@
 [
   {
+    "id": "d6557919-b7ae-445c-9f60-b41952ae9dcb",
+    "fullName": "shareAI-lab/learn-claude-code",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "stars": 81015,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "An educational Python project that builds a minimal Claude Code-like agent harness from scratch. It demonstrates how to create an AI agent using Bash as the primary interface for tool execution.",
+    "tags": [
+      "python",
+      "ai-agent",
+      "llm",
+      "educational",
+      "claude"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Builds a nano agent harness from 0 to 1",
+      "Uses Bash as the core execution environment"
+    ],
+    "addedAt": "2026-11-28T17:54:09.791Z"
+  },
+  {
+    "id": "8fe89d73-0f95-44cd-b700-8aa94aa0d0ff",
+    "fullName": "Alishahryar1/free-claude-code",
+    "url": "https://github.com/Alishahryar1/free-claude-code",
+    "stars": 73834,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "A free open-source tool that routes multiple AI coding harnesses like Claude Code and Codex to various model providers via terminal, IDE, or browser. It enables users to access over 1.3 billion free tokens monthly while supporting voice notes and maintaining native streaming capabilities.",
+    "tags": [
+      "Python",
+      "CLI",
+      "LLM",
+      "Automation",
+      "DevTools"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Supports 12 coding harnesses and 61 model providers",
+      "Enables free usage via multi-API routing and fallback",
+      "Integrates with terminal, IDEs, and browser sessions"
+    ],
+    "addedAt": "2026-11-28T17:52:40.426Z"
+  },
+  {
+    "id": "ab342324-bd85-4f96-9739-6599b58663e8",
+    "fullName": "liquidslr/leetcode-company-wise-problems",
+    "url": "https://github.com/liquidslr/leetcode-company-wise-problems",
+    "stars": 35873,
+    "language": "",
+    "topic": "Chuẩn bị phỏng vấn",
+    "summary": "Bộ sưu tập các câu hỏi LeetCode được phân loại theo từng công ty như Amazon, Google, Meta và Uber. Dữ liệu được lưu trữ dưới dạng file CSV để hỗ trợ ứng viên ôn tập cho các kỳ phỏng vấn kỹ thuật.",
+    "tags": [
+      "leetcode",
+      "interview",
+      "coding",
+      "career"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Phân loại câu hỏi theo công ty cụ thể",
+      "Dữ liệu cập nhật thường xuyên"
+    ],
+    "addedAt": "2026-11-28T17:49:16.758Z"
+  },
+  {
+    "id": "ba126ddf-3a37-4cdd-a481-bb1d5658d504",
+    "fullName": "OpenSelena/libreget",
+    "url": "https://github.com/OpenSelena/libreget",
+    "stars": 7500,
+    "language": "Rust",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Công cụ quản lý tải xuống và hộp công cụ đa phương tiện ngoại tuyến mã nguồn mở. Hỗ trợ tải nội dung từ YouTube, mạng xã hội và hơn 1.800 trang web khác.",
+    "tags": [
+      "rust",
+      "tauri",
+      "download-manager",
+      "gui",
+      "media-toolbox"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Xây dựng bằng Rust, Tauri 2.0 và Svelte",
+      "Hỗ trợ đa nền tảng Linux, macOS và Windows"
+    ],
+    "addedAt": "2026-11-28T17:47:47.759Z"
+  },
+  {
+    "id": "135f51de-0a70-4c7a-9007-89f2e1c2d67d",
+    "fullName": "tonhowtf/omniget",
+    "url": "https://github.com/tonhowtf/omniget",
+    "stars": 14757,
+    "language": "Rust",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Server MCP cục bộ cho phép các trợ lý AI như Claude Code và Cursor truy cập tài khoản đăng nhập, trình duyệt và tệp tin trên máy tính của người dùng. Đồng thời hỗ trợ tải xuống video, nhạc và khóa học trực tuyến một cách riêng tư.",
+    "tags": [
+      "Rust",
+      "MCP",
+      "AI-Agents",
+      "Downloader"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Tích hợp đa nền tảng với các CLI AI phổ biến",
+      "Xử lý dữ liệu hoàn toàn cục bộ, bảo mật cao"
+    ],
+    "addedAt": "2026-11-28T17:45:06.685Z"
+  },
+  {
+    "id": "8ba6f731-996a-4cc6-8483-8cf1c74d3886",
+    "fullName": "GoogleChrome/modern-web-guidance",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "stars": 27293,
+    "language": "",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Modern Web Guidance là bộ kỹ năng giúp các tác vụ lập trình AI cập nhật kiến thức về các API và thực hành tốt nhất của nền tảng web hiện đại. Công cụ này hướng dẫn agent tránh các mẫu mã cũ kỹ, tối ưu hiệu suất và khả năng truy cập thông qua dữ liệu tương thích trình duyệt chính xác.",
+    "tags": [
+      "web-development",
+      "ai-agent",
+      "best-practices",
+      "cli",
+      "modern-web"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Cung cấp 269 hướng dẫn chi tiết về các tính năng web hiện đại như CSS Layout, Performance và Accessibility.",
+      "Tích hợp trực tiếp vào context window của coding agent để giảm thiểu lỗi do dữ liệu huấn luyện cũ.",
+      "Được phát triển và quản lý bởi các đội ngũ kỹ thuật của Chrome, Edge, Firefox và MDN."
+    ],
+    "addedAt": "2026-11-28T17:35:46.716Z"
+  },
+  {
+    "id": "fad7262e-0bf2-436c-a8a0-8f89b3f6f51b",
+    "fullName": "microsoft/skill-recorder",
+    "url": "https://github.com/microsoft/skill-recorder",
+    "stars": 5933,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Ứng dụng desktop ghi lại phiên làm việc trên màn hình và sử dụng GitHub Copilot SDK để tái tạo quy trình thành các bước có thứ tự. Công cụ này cho phép chuyển đổi một lần thực hiện thủ công thành Skill hoặc Automation tái sử dụng cho các tác vụ lặp lại.",
+    "tags": [
+      "TypeScript",
+      "AI-Agents",
+      "Automation",
+      "Electron",
+      "Copilot"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Hỗ trợ ghi lại thao tác trực tiếp hoặc nhập video MP4/WebM có sẵn để phân tích",
+      "Tự động tổng quát hóa quy trình từ một ví dụ duy nhất để agent có thể thực hiện các trường hợp tương tự",
+      "Tích hợp liền mạch với hệ sinh thái Microsoft Autopilots như Scout, Copilot Cowork và Copilot Studio"
+    ],
+    "addedAt": "2026-11-28T17:34:31.691Z"
+  },
+  {
     "id": "fabff312-5799-4fd9-9de5-28ceff8dbeec",
     "fullName": "tt-a1i/archify",
     "url": "https://github.com/tt-a1i/archify",
