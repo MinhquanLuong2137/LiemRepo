@@ -1,5 +1,27 @@
 [
   {
+    "id": "d6557919-b7ae-445c-9f60-b41952ae9dcb",
+    "fullName": "shareAI-lab/learn-claude-code",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "stars": 81015,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "An educational Python project that builds a minimal Claude Code-like agent harness from scratch. It demonstrates how to create an AI agent using Bash as the primary interface for tool execution.",
+    "tags": [
+      "python",
+      "ai-agent",
+      "llm",
+      "educational",
+      "claude"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Builds a nano agent harness from 0 to 1",
+      "Uses Bash as the core execution environment"
+    ],
+    "addedAt": "2026-11-28T17:54:09.791Z"
+  },
+  {
     "id": "8fe89d73-0f95-44cd-b700-8aa94aa0d0ff",
     "fullName": "Alishahryar1/free-claude-code",
     "url": "https://github.com/Alishahryar1/free-claude-code",
