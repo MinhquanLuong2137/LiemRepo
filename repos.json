@@ -1,5 +1,28 @@
 [
   {
+    "id": "fad7262e-0bf2-436c-a8a0-8f89b3f6f51b",
+    "fullName": "microsoft/skill-recorder",
+    "url": "https://github.com/microsoft/skill-recorder",
+    "stars": 5933,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Ứng dụng desktop ghi lại phiên làm việc trên màn hình và sử dụng GitHub Copilot SDK để tái tạo quy trình thành các bước có thứ tự. Công cụ này cho phép chuyển đổi một lần thực hiện thủ công thành Skill hoặc Automation tái sử dụng cho các tác vụ lặp lại.",
+    "tags": [
+      "TypeScript",
+      "AI-Agents",
+      "Automation",
+      "Electron",
+      "Copilot"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Hỗ trợ ghi lại thao tác trực tiếp hoặc nhập video MP4/WebM có sẵn để phân tích",
+      "Tự động tổng quát hóa quy trình từ một ví dụ duy nhất để agent có thể thực hiện các trường hợp tương tự",
+      "Tích hợp liền mạch với hệ sinh thái Microsoft Autopilots như Scout, Copilot Cowork và Copilot Studio"
+    ],
+    "addedAt": "2026-11-28T17:34:31.691Z"
+  },
+  {
     "id": "fabff312-5799-4fd9-9de5-28ceff8dbeec",
     "fullName": "tt-a1i/archify",
     "url": "https://github.com/tt-a1i/archify",
