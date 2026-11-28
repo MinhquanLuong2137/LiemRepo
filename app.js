@@ -39,12 +39,25 @@ const TEXT = {
     geminiProvider: 'Google Gemini', groqProvider: 'Groq Cloud', apiKey: 'API key',
     apiKeyPlaceholder: 'Nhập API key của bạn',
     privacyNote: 'API key được lưu trong localStorage trên thiết bị này và chỉ gửi đến dịch vụ AI bạn chọn.',
+    syncSettingsTitle: 'Tự động đồng bộ GitHub',
+    githubOwner: 'Tên người dùng GitHub / Chủ sở hữu', githubOwnerPlaceholder: 'Ví dụ: MinhquanLuong2137',
+    githubRepoName: 'Tên repository', githubRepoPlaceholder: 'Ví dụ: LiemRepo',
+    githubToken: 'GitHub Personal Access Token (PAT)',
+    syncTokenNote: 'Token chỉ cần quyền Contents: Read and write cho repository này. Token được lưu trong localStorage trên thiết bị này.',
+    syncDetectNote: 'Nếu để trống, LiemRepo sẽ tự nhận diện owner/repository từ địa chỉ GitHub Pages (*.github.io).',
     cancel: 'Hủy', saveConfig: 'Lưu cấu hình', all: 'Tất cả', unknownLanguage: 'Không xác định',
     searchResults: '{count} repository', repositoryUnit: 'repository', stars: '{count} sao', delete: 'Xóa',
     tagsLabel: 'Thẻ từ khóa', searchByTag: 'Tìm repository với thẻ {tag}',
     deleteConfirm: 'Xóa {name} khỏi thư viện?', deleteSuccess: 'Đã xóa {name} khỏi thư viện.', added: 'Đã thêm {date}',
     modelUsed: 'AI: {model}', statusConfigured: 'Đã cấu hình {provider}',
     savedConfig: 'Đã lưu cấu hình AI trên trình duyệt này.', clearedConfig: 'Đã xóa API key khỏi cấu hình.',
+    syncingRepos: 'Đang đồng bộ repos.json lên GitHub...',
+    syncedRepos: 'Đã đồng bộ lên GitHub (repos.json).',
+    syncPermissionError: 'Không thể đồng bộ repos.json (HTTP {status}). Kiểm tra PAT và quyền Contents: Read and write trên repository.',
+    syncFailure: 'Đồng bộ GitHub thất bại (HTTP {status}). Vui lòng kiểm tra cấu hình repository và thử lại.',
+    syncNetworkError: 'Không thể kết nối để đồng bộ lên GitHub: {detail}',
+    syncTargetMissing: 'Không thể xác định repository đồng bộ. Nhập owner và repository hoặc dùng GitHub Pages (*.github.io).',
+    syncTargetInvalid: 'Owner hoặc tên repository không hợp lệ. Hãy kiểm tra cấu hình đồng bộ GitHub.',
     invalidUrl: 'Nhập URL repository hợp lệ, ví dụ: https://github.com/owner/repository.',
     missingKey: 'Cấu hình API key Gemini hoặc Groq trước khi phân tích repository.',
     loadingRepo: 'Đang tải thông tin {name} từ GitHub...',
@@ -99,12 +112,25 @@ const TEXT = {
     geminiProvider: 'Google Gemini', groqProvider: 'Groq Cloud', apiKey: 'API key',
     apiKeyPlaceholder: 'Enter your API key',
     privacyNote: 'Your API key is stored in this browser’s localStorage and sent only to the AI provider you choose.',
+    syncSettingsTitle: 'GitHub Auto-Sync',
+    githubOwner: 'GitHub username / owner', githubOwnerPlaceholder: 'For example: MinhquanLuong2137',
+    githubRepoName: 'Repository name', githubRepoPlaceholder: 'For example: LiemRepo',
+    githubToken: 'GitHub Personal Access Token (PAT)',
+    syncTokenNote: 'The token only needs Contents: Read and write permission for this repository. It is stored in this browser’s localStorage.',
+    syncDetectNote: 'If left blank, LiemRepo will detect the owner/repository from a GitHub Pages (*.github.io) address.',
     cancel: 'Cancel', saveConfig: 'Save configuration', all: 'All', unknownLanguage: 'Unknown',
     searchResults: '{count} {unit}', repositoryUnit: 'repository', stars: '{count} stars', delete: 'Delete',
     tagsLabel: 'Keyword tags', searchByTag: 'Search repositories tagged {tag}',
     deleteConfirm: 'Remove {name} from your library?', deleteSuccess: 'Removed {name} from your library.', added: 'Added {date}',
     modelUsed: 'AI: {model}', statusConfigured: '{provider} configured',
     savedConfig: 'AI configuration saved in this browser.', clearedConfig: 'API key removed from the configuration.',
+    syncingRepos: 'Syncing repos.json to GitHub...',
+    syncedRepos: 'Synced to GitHub (repos.json).',
+    syncPermissionError: 'Could not sync repos.json (HTTP {status}). Check the PAT and its Contents: Read and write permission for this repository.',
+    syncFailure: 'GitHub sync failed (HTTP {status}). Check the repository settings and try again.',
+    syncNetworkError: 'Could not connect to GitHub for sync: {detail}',
+    syncTargetMissing: 'Could not determine the sync repository. Enter an owner and repository, or use GitHub Pages (*.github.io).',
+    syncTargetInvalid: 'The owner or repository name is invalid. Check the GitHub sync settings.',
     invalidUrl: 'Enter a valid repository URL, for example: https://github.com/owner/repository.',
     missingKey: 'Configure a Gemini or Groq API key before analyzing a repository.',
     loadingRepo: 'Loading {name} from GitHub...',
@@ -146,9 +172,10 @@ const elements = {};
 let repos = [];
 let activeTopic = '';
 let language = 'vi';
-let apiConfig = { provider: 'gemini', apiKey: '' };
+let apiConfig = { provider: 'gemini', apiKey: '', githubOwner: '', githubRepo: '', githubToken: '' };
 let statusTimer;
 let currentStatus = null;
+let githubSyncQueue = Promise.resolve();
 
 document.addEventListener('DOMContentLoaded', initApp);
 
@@ -158,6 +185,7 @@ async function initApp() {
     'repoUrlInput', 'repoTopicInput', 'topicSuggestions', 'addBtn', 'statusBanner',
     'topicTabs', 'searchInput', 'resultCount', 'repoGrid', 'emptyState', 'emptyTitle',
     'emptyCopy', 'apiModal', 'configForm', 'providerSelect', 'apiKeyInput',
+    'githubOwnerInput', 'githubRepoInput', 'githubTokenInput',
     'closeModalBtn', 'cancelModalBtn'
   ].forEach(id => { elements[id] = document.getElementById(id); });
 
@@ -292,7 +320,10 @@ function loadApiConfig() {
         const provider = legacy.provider === 'groq' ? 'groq' : 'gemini';
         apiConfig = {
           provider,
-          apiKey: provider === 'groq' ? legacy.groqKey : legacy.geminiKey
+          apiKey: provider === 'groq' ? legacy.groqKey : legacy.geminiKey,
+          githubOwner: '',
+          githubRepo: '',
+          githubToken: ''
         };
         if (typeof apiConfig.apiKey !== 'string') apiConfig.apiKey = '';
         localStorage.setItem(CONFIG_KEY, JSON.stringify(apiConfig));
@@ -303,7 +334,10 @@ function loadApiConfig() {
     if (!parsed || !['gemini', 'groq'].includes(parsed.provider)) return;
     apiConfig = {
       provider: parsed.provider,
-      apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : ''
+      apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
+      githubOwner: safeString(parsed.githubOwner, 100).trim(),
+      githubRepo: safeString(parsed.githubRepo, 100).trim(),
+      githubToken: safeString(parsed.githubToken, 500).trim()
     };
   } catch (error) {
     showStatus('readConfigError', { detail: error.message }, 'error');
@@ -392,9 +426,117 @@ function persistRepos() {
   }
 }
 
+function detectGitHubPagesTarget() {
+  const match = window.location.hostname.match(/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)\.github\.io$/i);
+  if (!match) return null;
+  const owner = match[1];
+  let firstPathSegment = '';
+  try {
+    firstPathSegment = window.location.pathname.split('/').filter(Boolean)[0] || '';
+    firstPathSegment = decodeURIComponent(firstPathSegment);
+  } catch {
+    return null;
+  }
+  return {
+    owner,
+    repo: firstPathSegment || `${owner}.github.io`
+  };
+}
+
+function getGitHubSyncTarget() {
+  const detected = detectGitHubPagesTarget();
+  const owner = apiConfig.githubOwner || detected?.owner || '';
+  const repo = apiConfig.githubRepo || detected?.repo || '';
+  if (!owner || !repo) throw makeError('syncTargetMissing');
+  if (!/^[\w.-]+$/.test(owner) || !/^[\w.-]+$/.test(repo) || owner === '.' || repo === '.') {
+    throw makeError('syncTargetInvalid');
+  }
+  return { owner, repo };
+}
+
+function encodeBase64UTF8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    const chunk = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
+async function syncReposToGitHub() {
+  if (!apiConfig.githubToken) return false;
+
+  const runSync = async () => {
+    if (!apiConfig.githubToken) return false;
+    let target;
+    try {
+      target = getGitHubSyncTarget();
+    } catch (error) {
+      showStatus(error.statusKey || 'syncTargetMissing', error.values || {}, 'error');
+      return false;
+    }
+
+    showStatus('syncingRepos');
+    const token = apiConfig.githubToken;
+    const fileUrl = `https://api.github.com/repos/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}/contents/repos.json`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+
+    try {
+      const currentFileResponse = await fetch(fileUrl, { headers });
+      let sha;
+      if (currentFileResponse.ok) {
+        const currentFile = await currentFileResponse.json();
+        sha = typeof currentFile.sha === 'string' ? currentFile.sha : '';
+        if (!sha) throw new Error('GitHub did not return the repos.json file SHA.');
+      } else if (currentFileResponse.status !== 404) {
+        throw Object.assign(new Error('GitHub file lookup failed.'), { status: currentFileResponse.status });
+      }
+
+      const json = JSON.stringify(repos, null, 2);
+      const payload = {
+        message: 'chore: update repos.json via LiemRepo',
+        content: encodeBase64UTF8(json)
+      };
+      if (sha) payload.sha = sha;
+      const updateResponse = await fetch(fileUrl, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!updateResponse.ok) {
+        throw Object.assign(new Error('GitHub rejected the repos.json update.'), { status: updateResponse.status });
+      }
+      showStatus('syncedRepos', {}, 'success');
+      return true;
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        showStatus('syncPermissionError', { status: error.status }, 'error');
+      } else if (Number.isInteger(error.status)) {
+        showStatus('syncFailure', { status: error.status }, 'error');
+      } else {
+        showStatus('syncNetworkError', { detail: error.message || String(error) }, 'error');
+      }
+      return false;
+    }
+  };
+
+  const syncTask = githubSyncQueue.then(runSync, runSync);
+  githubSyncQueue = syncTask.then(() => undefined, () => undefined);
+  return syncTask;
+}
+
 function openApiModal() {
   elements.providerSelect.value = apiConfig.provider;
   elements.apiKeyInput.value = apiConfig.apiKey;
+  elements.githubOwnerInput.value = apiConfig.githubOwner;
+  elements.githubRepoInput.value = apiConfig.githubRepo;
+  elements.githubTokenInput.value = apiConfig.githubToken;
   elements.apiModal.showModal();
 }
 
@@ -406,7 +548,10 @@ function saveApiConfig(event) {
   event.preventDefault();
   const nextConfig = {
     provider: elements.providerSelect.value,
-    apiKey: elements.apiKeyInput.value.trim()
+    apiKey: elements.apiKeyInput.value.trim(),
+    githubOwner: elements.githubOwnerInput.value.trim(),
+    githubRepo: elements.githubRepoInput.value.trim(),
+    githubToken: elements.githubTokenInput.value.trim()
   };
   try {
     localStorage.setItem(CONFIG_KEY, JSON.stringify(nextConfig));
@@ -570,6 +715,7 @@ async function addRepository(event) {
         topic,
         model: aiResult.modelUsed
       }, 'success');
+      void syncReposToGitHub();
     }
   } catch (error) {
     showCaughtError(error);
@@ -850,7 +996,10 @@ function deleteRepo(id) {
   repos = repos.filter(item => item.id !== id);
   const saved = persistRepos();
   renderAll();
-  if (saved) showStatus('deleteSuccess', { name: repo.fullName }, 'success');
+  if (saved) {
+    showStatus('deleteSuccess', { name: repo.fullName }, 'success');
+    void syncReposToGitHub();
+  }
 }
 
 function exportJSON() {
@@ -877,7 +1026,10 @@ async function importJSON(event) {
     const saved = persistRepos();
     activeTopic = '';
     renderAll();
-    if (saved) showStatus('importSuccess', { count: repos.length }, 'success');
+    if (saved) {
+      showStatus('importSuccess', { count: repos.length }, 'success');
+      void syncReposToGitHub();
+    }
   } catch (error) {
     showStatus('importFailure', { detail: error.message }, 'error');
   } finally {

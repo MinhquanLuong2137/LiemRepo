@@ -393,6 +393,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .config-heading h2 { font-size: 24px; }
 .icon-button { font-size: 25px; line-height: 1; }
 .privacy-note { margin: -4px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.6; }
+.sync-settings {
+  padding-top: 16px;
+  display: grid;
+  gap: 13px;
+  border-top: 1px solid var(--border);
+}
+.sync-settings h3 { margin: 0; color: var(--text); font-size: 13px; font-weight: 700; }
+.sync-detect-note { margin: 4px 0 0; color: var(--subtle); font-size: 10px; line-height: 1.5; }
+.sync-token-note { margin: -8px 0 0; }
 .config-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 2px; }
 
 @media (max-width: 850px) {
