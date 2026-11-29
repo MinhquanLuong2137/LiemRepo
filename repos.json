@@ -1,5 +1,25 @@
 [
   {
+    "id": "f0b90055-b86b-4544-bf46-9267ff053a52",
+    "fullName": "anomalyco/opencode",
+    "url": "https://github.com/anomalyco/opencode",
+    "stars": 229837,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "OpenCode là một trợ lý lập trình mã nguồn mở được vận hành bởi trí tuệ nhân tạo. Công cụ này giúp tự động hóa các tác vụ viết và chỉnh sửa mã nguồn một cách hiệu quả.",
+    "tags": [
+      "TypeScript",
+      "Trí tuệ nhân tạo",
+      "Agent"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Trợ lý lập trình mã nguồn mở dựa trên AI",
+      "Hỗ trợ tự động hóa các tác vụ viết mã"
+    ],
+    "addedAt": "2026-11-29T03:15:31.121Z"
+  },
+  {
     "id": "db481a44-987f-4566-9c9d-c2721bd32985",
     "fullName": "datawhalechina/easy-vibe",
     "url": "https://github.com/datawhalechina/easy-vibe",
