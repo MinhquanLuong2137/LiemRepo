@@ -1,5 +1,26 @@
 [
   {
+    "id": "9c5404e8-c1ba-4bea-aad8-5805a02e3395",
+    "fullName": "DeadInternetStudios/100x-engineer-skill",
+    "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+    "stars": 1831,
+    "language": "JavaScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Kho lưu trữ cung cấp kỹ năng từ cựu kỹ sư Cursor giúp chuyển đổi các câu lệnh nhắc thành mã nguồn được xác minh hình thức và sẵn sàng cho môi trường sản xuất. Công cụ hỗ trợ tối ưu hóa quy trình lập trình tự động bằng AI.",
+    "tags": [
+      "JavaScript",
+      "ai-agents",
+      "cursor",
+      "formal-verification"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Biến đổi prompt thành mã nguồn được xác minh hình thức",
+      "Tạo mã sẵn sàng đưa vào môi trường sản xuất (production-ready)"
+    ],
+    "addedAt": "2026-11-29T03:24:43.254Z"
+  },
+  {
     "id": "f0b90055-b86b-4544-bf46-9267ff053a52",
     "fullName": "anomalyco/opencode",
     "url": "https://github.com/anomalyco/opencode",
