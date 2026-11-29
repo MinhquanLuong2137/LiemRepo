@@ -1,5 +1,26 @@
 [
   {
+    "id": "dd8620c4-3593-4646-8f26-58f10a2f3f3a",
+    "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": 155599,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Đây là một kỹ năng AI cung cấp trí tuệ thiết kế giúp xây dựng giao diện UI/UX chuyên nghiệp trên nhiều nền tảng khác nhau. Công cụ hỗ trợ tối ưu hóa quy trình thiết kế và phát triển giao diện người dùng.",
+    "tags": [
+      "Python",
+      "UI/UX",
+      "AI",
+      "Design Intelligence"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Cung cấp trí tuệ thiết kế UI/UX chuyên nghiệp bằng AI",
+      "Hỗ trợ phát triển giao diện trên nhiều nền tảng"
+    ],
+    "addedAt": "2026-11-29T03:32:30.708Z"
+  },
+  {
     "id": "9c5404e8-c1ba-4bea-aad8-5805a02e3395",
     "fullName": "DeadInternetStudios/100x-engineer-skill",
     "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
