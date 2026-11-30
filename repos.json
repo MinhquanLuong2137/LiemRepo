@@ -1,5 +1,27 @@
 [
   {
+    "id": "01be034d-9ded-4e7a-9ac4-0bde4280f1fd",
+    "fullName": "nexu-io/opengame",
+    "url": "https://github.com/nexu-io/opengame",
+    "stars": 4000,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Công cụ tích hợp AI Agent dành cho phát triển trò chơi, hỗ trợ tạo và xuất bản game 3D, mini-game lên nhiều nền tảng và mạng lưới quảng cáo khác nhau. Giúp lập trình viên tự động hóa quy trình xây dựng và phát hành trò chơi nhanh chóng.",
+    "tags": [
+      "TypeScript",
+      "AI Agents",
+      "Game Development",
+      "Unity",
+      "Unreal Engine"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Hỗ trợ hơn 20 AI coding agent phổ biến như Claude Code, Codex và DeepSeek",
+      "Cho phép xuất bản mini-game và quảng cáo tương tác lên nhiều nền tảng lớn"
+    ],
+    "addedAt": "2026-11-30T14:17:06.389Z"
+  },
+  {
     "id": "83bb2eb6-b56f-4fe1-80a4-587574faa511",
     "fullName": "erkamyaman/rust-anything",
     "url": "https://github.com/erkamyaman/rust-anything",
