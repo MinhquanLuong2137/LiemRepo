@@ -1,5 +1,26 @@
 [
   {
+    "id": "83bb2eb6-b56f-4fe1-80a4-587574faa511",
+    "fullName": "erkamyaman/rust-anything",
+    "url": "https://github.com/erkamyaman/rust-anything",
+    "stars": 11848,
+    "language": "Rust",
+    "topic": "Chuyển đổi tài liệu",
+    "summary": "Công cụ CLI giúp viết lại ứng dụng sang Rust theo từng phần, đảm bảo tính chính xác bằng cách kiểm tra đối chiếu với mã gốc. Hỗ trợ chuyển đổi từ nhiều ngôn ngữ phổ biến như TypeScript, Python, Go và Java.",
+    "tags": [
+      "Rust",
+      "CLI",
+      "Migration",
+      "MCP"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Viết lại mã nguồn sang Rust một cách an toàn và có kiểm soát",
+      "Hỗ trợ đa dạng ngôn ngữ nguồn và tích hợp MCP"
+    ],
+    "addedAt": "2026-11-30T12:59:42.302Z"
+  },
+  {
     "id": "dd8620c4-3593-4646-8f26-58f10a2f3f3a",
     "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
