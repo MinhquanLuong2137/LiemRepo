@@ -1,5 +1,26 @@
 [
   {
+    "id": "7f29c9a7-348f-4360-a514-e53727c54de8",
+    "fullName": "Donchitos/Claude-Code-Game-Studios",
+    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+    "stars": 41524,
+    "language": "Shell",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Repository này biến Claude Code thành một studio phát triển game hoàn chỉnh nhờ hệ thống phối hợp gồm 49 tác nhân AI và 75 kỹ năng quy trình làm việc. Công cụ hỗ trợ tối ưu hóa quy trình thiết kế và lập trình game theo mô hình phân cấp thực tế.",
+    "tags": [
+      "ai-agents",
+      "game-development",
+      "claude-code",
+      "shell"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Tích hợp 49 tác nhân AI chuyên biệt cho phát triển game",
+      "Hỗ trợ 75 kỹ năng quy trình làm việc tự động"
+    ],
+    "addedAt": "2026-11-30T14:32:40.781Z"
+  },
+  {
     "id": "01be034d-9ded-4e7a-9ac4-0bde4280f1fd",
     "fullName": "nexu-io/opengame",
     "url": "https://github.com/nexu-io/opengame",
