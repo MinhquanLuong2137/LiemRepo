@@ -1,5 +1,26 @@
 [
   {
+    "id": "a5172ee5-f034-4c46-bbb6-a6db2149b7dd",
+    "fullName": "WhiteTowerAI/ohmygame",
+    "url": "https://github.com/WhiteTowerAI/ohmygame",
+    "stars": 4541,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "WhiteTowerAI/ohmygame là một studio làm game mã nguồn mở tích hợp trí tuệ nhân tạo, giúp người dùng tự động hóa quá trình sáng tạo trò chơi từ A-Z. Ứng dụng cung cấp bảng vẽ game và mọi công cụ cần thiết để phát triển game cá nhân một cách nhanh chóng.",
+    "tags": [
+      "TypeScript",
+      "gamedev",
+      "AI",
+      "game-development"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Studio làm game tích hợp AI mã nguồn mở hoàn toàn",
+      "Tích hợp bảng vẽ game (Game canvas) tiện lợi cho việc sáng tạo"
+    ],
+    "addedAt": "2026-12-02T13:06:55.475Z"
+  },
+  {
     "id": "7f29c9a7-348f-4360-a514-e53727c54de8",
     "fullName": "Donchitos/Claude-Code-Game-Studios",
     "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
