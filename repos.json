@@ -1,5 +1,27 @@
 [
   {
+    "id": "69eb74ab-e4ce-4f94-889b-965eba121437",
+    "fullName": "lfnovo/open-notebook",
+    "url": "https://github.com/lfnovo/open-notebook",
+    "stars": 42464,
+    "language": "TypeScript",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Mã nguồn mở thay thế Notebook LM với độ linh hoạt cao và nhiều tính năng nâng cao. Hỗ trợ người dùng ghi chú, học tập và quản lý thông tin hiệu quả.",
+    "tags": [
+      "TypeScript",
+      "Notebook",
+      "Note-taking",
+      "Self-learning",
+      "Assistant"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Mã nguồn mở tương tự Notebook LM",
+      "Cung cấp độ linh hoạt và nhiều tính năng mở rộng"
+    ],
+    "addedAt": "2026-12-05T05:37:39.901Z"
+  },
+  {
     "id": "d2f53bf5-5c8a-4448-9501-93a8a0487abd",
     "fullName": "komi-store/komi-store",
     "url": "https://github.com/komi-store/komi-store",
