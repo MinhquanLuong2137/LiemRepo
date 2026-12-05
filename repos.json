@@ -1,5 +1,26 @@
 [
   {
+    "id": "d2f53bf5-5c8a-4448-9501-93a8a0487abd",
+    "fullName": "komi-store/komi-store",
+    "url": "https://github.com/komi-store/komi-store",
+    "stars": 23443,
+    "language": "Kotlin",
+    "topic": "Trực quan hóa kiến trúc",
+    "summary": "Komi Store là một kho ứng dụng mã nguồn mở miễn phí dành cho các bản phát hành của nhà phát triển trên GitHub, Codeberg và Forgejo. Ứng dụng cho phép người dùng duyệt, khám phá và cài đặt các ứng dụng chỉ với một cú nhấp chuột.",
+    "tags": [
+      "Kotlin",
+      "Jetpack Compose",
+      "App Store",
+      "Multiplatform"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Kho ứng dụng mã nguồn mở miễn phí cho nhà phát triển",
+      "Hỗ trợ cài đặt ứng dụng một chạm từ GitHub, Codeberg và Forgejo"
+    ],
+    "addedAt": "2026-12-05T04:46:51.487Z"
+  },
+  {
     "id": "a5172ee5-f034-4c46-bbb6-a6db2149b7dd",
     "fullName": "WhiteTowerAI/ohmygame",
     "url": "https://github.com/WhiteTowerAI/ohmygame",
