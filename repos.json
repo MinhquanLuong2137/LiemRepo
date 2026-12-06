@@ -1,5 +1,26 @@
 [
   {
+    "id": "b03062de-ec86-46c0-9ce1-cee345c19609",
+    "fullName": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "stars": 333408,
+    "language": "Shell",
+    "topic": "Trực quan hóa kiến trúc",
+    "summary": "Một khung kỹ năng tác nhân và phương pháp phát triển phần mềm hiệu quả. Hỗ trợ tự động hóa và tối ưu hóa quy trình làm việc với trí tuệ nhân tạo.",
+    "tags": [
+      "shell",
+      "ai",
+      "sdlc",
+      "framework"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Khung kỹ năng tác nhân mạnh mẽ",
+      "Phương pháp phát triển phần mềm tiên tiến"
+    ],
+    "addedAt": "2026-12-06T05:08:29.009Z"
+  },
+  {
     "id": "69eb74ab-e4ce-4f94-889b-965eba121437",
     "fullName": "lfnovo/open-notebook",
     "url": "https://github.com/lfnovo/open-notebook",
