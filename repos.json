@@ -1,5 +1,26 @@
 [
   {
+    "id": "268d5957-c98b-4671-bf07-a3b978992c1f",
+    "fullName": "Aditya1404Sal/wasmdroid",
+    "url": "https://github.com/Aditya1404Sal/wasmdroid",
+    "stars": 703,
+    "language": "JavaScript",
+    "topic": "Trực quan hóa kiến trúc",
+    "summary": "Chạy hệ điều hành Android trực tiếp trong trình duyệt web thông qua WebAssembly và nhân Linux mà không cần cài đặt hay dịch vụ đám mây. Người dùng có thể dễ dàng kéo thả và chạy các tệp APK ngay trên trang web.",
+    "tags": [
+      "JavaScript",
+      "WebAssembly",
+      "Android",
+      "LineageOS"
+    ],
+    "modelUsed": "gemini-3.5-flash-lite",
+    "highlights": [
+      "Chạy Android hoàn toàn trong trình duyệt web bằng WebAssembly.",
+      "Hỗ trợ kéo thả và chạy tệp APK không cần cài đặt."
+    ],
+    "addedAt": "2026-12-09T05:39:47.668Z"
+  },
+  {
     "id": "b03062de-ec86-46c0-9ce1-cee345c19609",
     "fullName": "obra/superpowers",
     "url": "https://github.com/obra/superpowers",
