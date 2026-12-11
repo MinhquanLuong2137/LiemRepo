@@ -1,5 +1,27 @@
 [
   {
+    "id": "87f95ce4-d2fe-4346-b8bb-ce8d52907c08",
+    "fullName": "andrewyng/openworker",
+    "url": "https://github.com/andrewyng/openworker",
+    "stars": 23052,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Ứng dụng desktop AI hỗ trợ nghiên cứu, viết lách và xem xét mã nguồn trong các công cụ làm việc hàng ngày. Cung cấp SDK harness để phát triển các ứng dụng agentic tùy chỉnh với khả năng tích hợp mô hình đám mây hoặc cục bộ.",
+    "tags": [
+      "Python",
+      "AI Agent",
+      "Desktop App",
+      "SDK"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Hỗ trợ chạy mô hình AI cục bộ (Ollama) hoặc đám mây",
+      "Cung cấp SDK để xây dựng ứng dụng agentic riêng",
+      "Có cơ chế phê duyệt và kiểm soát quyền hạn cho các tác vụ"
+    ],
+    "addedAt": "2026-12-11T11:39:14.977Z"
+  },
+  {
     "id": "268d5957-c98b-4671-bf07-a3b978992c1f",
     "fullName": "Aditya1404Sal/wasmdroid",
     "url": "https://github.com/Aditya1404Sal/wasmdroid",
