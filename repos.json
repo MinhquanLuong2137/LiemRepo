@@ -1,5 +1,26 @@
 [
   {
+    "id": "733a76b1-01bb-4266-93aa-33abcff7eaed",
+    "fullName": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stars": 220864,
+    "language": "TypeScript",
+    "topic": "Trực quan hóa kiến trúc",
+    "summary": "Firecrawl là hạ tầng kiến thức giúp các tác nhân AI (agents) thông minh hơn bằng cách kết nối chúng với web. Nó cho phép trích xuất dữ liệu web và chuyển đổi HTML sang Markdown để tối ưu hóa việc xử lý cho các mô hình ngôn ngữ lớn.",
+    "tags": [
+      "TypeScript",
+      "AI",
+      "Web Scraping",
+      "LLM"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Trích xuất dữ liệu web tự động cho AI",
+      "Chuyển đổi HTML sang Markdown hiệu quả"
+    ],
+    "addedAt": "2026-12-16T08:05:48.673Z"
+  },
+  {
     "id": "87f95ce4-d2fe-4346-b8bb-ce8d52907c08",
     "fullName": "andrewyng/openworker",
     "url": "https://github.com/andrewyng/openworker",
