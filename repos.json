@@ -1,5 +1,26 @@
 [
   {
+    "id": "89d69c30-6948-4857-aaf5-447f47fc51b4",
+    "fullName": "trimstray/the-book-of-secret-knowledge",
+    "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+    "stars": 268309,
+    "language": "",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Đây là một bộ sưu tập khổng lồ các tài liệu hướng dẫn, danh sách công cụ và thủ thuật hữu ích dành cho giới công nghệ. Repo cung cấp nguồn tài nguyên phong phú giúp tối ưu hóa công việc cho người dùng Linux, DevOps và chuyên gia bảo mật.",
+    "tags": [
+      "devops",
+      "linux",
+      "security",
+      "cheatsheets"
+    ],
+    "modelUsed": "gemini-3.1-flash-lite",
+    "highlights": [
+      "Tổng hợp đa dạng các tài liệu, cheatsheets và công cụ dòng lệnh.",
+      "Nguồn tài nguyên quý giá cho quản trị hệ thống và nghiên cứu bảo mật."
+    ],
+    "addedAt": "2026-12-23T23:45:33.097Z"
+  },
+  {
     "id": "91c0de21-ed0b-4e40-8bf0-19430ae98cc8",
     "fullName": "Shubhamsaboo/awesome-llm-apps",
     "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
