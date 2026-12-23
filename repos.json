@@ -1,5 +1,26 @@
 [
   {
+    "id": "91c0de21-ed0b-4e40-8bf0-19430ae98cc8",
+    "fullName": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "stars": 148959,
+    "language": "Python",
+    "topic": "Tự động hóa tác vụ",
+    "summary": "Bộ sưu tập mã nguồn mở chứa hơn 100 ứng dụng AI Agents, kỹ năng agent và hệ thống RAG. Repo cung cấp các giải pháp thực tế để xây dựng và triển khai các ứng dụng trí tuệ nhân tạo.",
+    "tags": [
+      "AI Agents",
+      "RAG",
+      "Python",
+      "LLM"
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "highlights": [
+      "Hơn 100 mẫu mã nguồn mở cho AI Agents và RAG",
+      "Hỗ trợ đa dạng kỹ năng và ứng dụng LLM"
+    ],
+    "addedAt": "2026-12-23T04:05:20.966Z"
+  },
+  {
     "id": "733a76b1-01bb-4266-93aa-33abcff7eaed",
     "fullName": "firecrawl/firecrawl",
     "url": "https://github.com/firecrawl/firecrawl",
